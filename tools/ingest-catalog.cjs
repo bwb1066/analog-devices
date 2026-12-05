@@ -1,5 +1,5 @@
 /**
- * Ingest the analog-devices catalog into the shared Brand Concierge backend
+ * Ingest the analog-devices catalog into the shared Brand Chat backend
  * WITH embeddings, so the concierge recommends products (its cards are built
  * from vector similarity) AND they stay buyable (commerce fields included).
  * This REPLACES the rows the SQL seed wrote (the first chunk deletes-first),

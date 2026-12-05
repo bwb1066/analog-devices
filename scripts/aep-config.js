@@ -16,9 +16,9 @@ export default {
   // datastream/schema shared across multiple sites can be filtered per site.
   site: 'analog-devices',
 
-  // The Brand Concierge widget dispatches this event on both user and
+  // The Brand Chat widget dispatches this event on both user and
   // assistant turns, so chat tracking works as soon as both skills are wired.
-  chatEventName: 'brand-concierge:message',
+  chatEventName: 'brand-chat:message',
 
   // Label for the demo panel's persona-switch event (inspector-only).
   decisionScope: 'homepage',

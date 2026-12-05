@@ -1,16 +1,16 @@
 /**
- * Brand Concierge glue — lazy-loads the portable widget from its canonical
- * home (github.com/bwb1066/brand-concierge, served off GitHub Pages) and
+ * Brand Chat glue — lazy-loads the portable widget from its canonical
+ * home (github.com/bwb1066/brand-chat, served off GitHub Pages) and
  * opens it. Nothing here is fetched until the user actually asks for it.
  *
- * The widget's own CSS auto-load looks for a <script src*="brand-concierge">
+ * The widget's own CSS auto-load looks for a <script src*="brand-chat">
  * tag, which never exists when it's pulled in as a module — so WIDGET_BASE is
  * passed explicitly as `widgetBase` for it to resolve the stylesheet against.
  */
 
 import { getMetadata } from '../../scripts/ak.js';
 
-const WIDGET_BASE = 'https://bwb1066.github.io/brand-concierge/widget/';
+const WIDGET_BASE = 'https://bwb1066.github.io/brand-chat/widget/';
 
 /* Which brand the concierge answers as, and where its config lives, come from
    page metadata (concierge-site / concierge-url / concierge-key) so the block
@@ -29,7 +29,7 @@ let loading = null;
  */
 function loadWidget() {
   if (!loading) {
-    loading = import(/* webpackIgnore: true */ `${WIDGET_BASE}brand-concierge.js`)
+    loading = import(/* webpackIgnore: true */ `${WIDGET_BASE}brand-chat.js`)
       .then((mod) => {
         mod.init({
           supabaseUrl: SUPABASE_URL,

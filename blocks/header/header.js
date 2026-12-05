@@ -12,7 +12,7 @@ const ICON_SPARKLE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 
 const ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
 const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 
-/* The sparkle action opens the Brand Concierge. The widget itself is a remote
+/* The sparkle action opens the Brand Chat. The widget itself is a remote
    module — nothing is fetched until the user hovers (prefetch) or clicks. */
 function wireConcierge(btn) {
   if (!btn) return;
@@ -32,7 +32,7 @@ function wireConcierge(btn) {
       await openConcierge();
     } catch (e) {
       // eslint-disable-next-line no-console
-      console.error('brand concierge failed to open', e);
+      console.error('brand chat failed to open', e);
     } finally {
       btn.disabled = false;
     }
@@ -57,7 +57,7 @@ function wireCart(btn) {
   store.subscribe(sync);
 }
 
-/* Search, cart, and brand-concierge (sparkle) actions — not authored; injected at
+/* Search, cart, and brand-chat (sparkle) actions — not authored; injected at
    the right of the primary nav. */
 function buildPrimaryActions() {
   const wrap = document.createElement('div');
@@ -65,7 +65,7 @@ function buildPrimaryActions() {
   const actions = [
     ['search', 'Search', ICON_SEARCH],
     ['cart', 'Cart', ICON_CART],
-    ['concierge', 'Brand Concierge', ICON_SPARKLE],
+    ['concierge', 'Ask AI', ICON_SPARKLE],
   ];
   for (const [cls, label, icon] of actions) {
     const btn = document.createElement('button');

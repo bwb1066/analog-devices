@@ -5,7 +5,7 @@
  *
  *   view    the page was visible for 3s (filters link scanners/previews)
  *   click   a button, mailto/tel, or a link leaving the site
- *   prompt  a Brand Concierge user prompt (its text)
+ *   prompt  a Brand Chat user prompt (its text)
  *   event   anything a block reports:
  *             document.dispatchEvent(new CustomEvent('beacon:event',
  *               { detail: { label: 'Tab: Capabilities' } }));
@@ -66,7 +66,7 @@ export default function initBeacon() {
     document.addEventListener('beacon:event', (e) => {
       if (e.detail?.label) send('event', { label: e.detail.label });
     });
-    document.addEventListener('brand-concierge:message', (e) => {
+    document.addEventListener('brand-chat:message', (e) => {
       if (e.detail?.role === 'user' && e.detail.prompt) send('prompt', { text: e.detail.prompt });
     });
     window.addEventListener('pagehide', () => send('leave'));
